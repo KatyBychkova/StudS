@@ -1,0 +1,84 @@
+{
+  "date": "2026-11-29",
+  "java": "17.0.12",
+  "postgresql": "18.3",
+  "tests": 55,
+  "failures": 0,
+  "errors": 0,
+  "suites": [
+    {
+      "name": "com.kmp.mephi.studsys.ApiErrorIT",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.kmp.mephi.studsys.ApiWorkflowIT",
+      "tests": "15",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.kmp.mephi.studsys.CoreCrudIT",
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.kmp.mephi.studsys.LearningFlowIT",
+      "tests": "15",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.kmp.mephi.studsys.ModelLifecycleIT",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.kmp.mephi.studsys.security.AuthFlowIT",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.kmp.mephi.studsys.service.QuizScoringServiceTest",
+      "tests": "10",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.kmp.mephi.studsys.StudSysApplicationTests",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    }
+  ],
+  "coverage": {
+    "h2": {
+      "INSTRUCTION": 87.12,
+      "BRANCH": 61.48,
+      "LINE": 93.15,
+      "COMPLEXITY": 67.73,
+      "METHOD": 82.39,
+      "CLASS": 98.73
+    },
+    "postgresql": {
+      "INSTRUCTION": 87.12,
+      "BRANCH": 61.48,
+      "LINE": 93.15,
+      "COMPLEXITY": 67.73,
+      "METHOD": 82.39,
+      "CLASS": 98.73
+    }
+  }
+}

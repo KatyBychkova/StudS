@@ -1,0 +1,11 @@
+app:
+  jwt:
+    secret: ${APP_JWT_SECRET}
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: ${DDL_AUTO:update}

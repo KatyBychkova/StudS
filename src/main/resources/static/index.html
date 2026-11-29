@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StudSys — учебная платформа</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<header><strong>StudSys</strong><span>Курсы · задания · тесты</span><a href="/swagger-ui.html">Документация API</a></header>
+<main>
+  <h1>Учебная платформа</h1>
+  <p id="message" role="status" aria-live="polite">Войдите, чтобы открыть курсы.</p>
+  <section id="login-panel">
+    <h2>Вход</h2>
+    <form id="login-form">
+      <label>Email<input id="email" type="email" value="student@studsys.local" autocomplete="username" required></label>
+      <label>Пароль<input id="password" type="password" autocomplete="current-password" required></label>
+      <button>Войти</button>
+    </form>
+    <p>В профиле dev доступны student@studsys.local, teacher@studsys.local и admin@studsys.local. Пароль: password.</p>
+  </section>
+  <div id="workspace" hidden>
+    <section class="account"><strong id="identity"></strong><button id="logout" type="button">Выйти</button></section>
+    <div class="layout">
+      <aside>
+        <section><h2>Курсы</h2><div id="courses"></div></section>
+        <section id="create-panel" hidden>
+          <h2>Новый курс</h2>
+          <form id="course-form">
+            <label>Название<input name="title" maxlength="200" required></label>
+            <label>Описание<textarea name="description" maxlength="4000"></textarea></label>
+            <label>Категория<select name="categoryId" id="categories" required></select></label>
+            <button>Создать курс</button>
+          </form>
+        </section>
+        <section id="student-panel" hidden><h2>Мои результаты</h2><button id="refresh-results" type="button">Обновить</button><div id="results"></div></section>
+      </aside>
+      <section id="content"><h2>Выберите курс</h2></section>
+    </div>
+  </div>
+</main>
+</body>
+</html>

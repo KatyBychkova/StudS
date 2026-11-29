@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        database: [h2, postgres]
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: studsys_test
+          POSTGRES_USER: studsys_test
+          POSTGRES_PASSWORD: test_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U studsys_test -d studsys_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+      - name: Select PostgreSQL test database
+        if: matrix.database == 'postgres'
+        run: |
+          echo 'TEST_DB_URL=jdbc:postgresql://localhost:5432/studsys_test' >> "$GITHUB_ENV"
+          echo 'TEST_DB_USERNAME=studsys_test' >> "$GITHUB_ENV"
+          echo 'TEST_DB_PASSWORD=test_password' >> "$GITHUB_ENV"
+      - name: Check code, test, verify coverage and package
+        run: ./gradlew clean check bootJar --no-daemon
+      - name: Publish reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reports-${{ matrix.database }}
+          path: build/reports/
+  docker:
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify Compose configuration
+        run: docker compose config --quiet
+      - name: Build application image
+        run: docker build -t studsys:ci .

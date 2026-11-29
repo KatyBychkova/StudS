@@ -1,0 +1,17 @@
+app:
+  jwt:
+    # Local development default only. Set APP_JWT_SECRET in any shared environment.
+    secret: ${APP_JWT_SECRET:local-dev-only-secret-change-me-0123456789abcdef}
+
+spring:
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/studsys}
+    username: ${DB_USERNAME:studsys}
+    password: ${DB_PASSWORD:studsys}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect

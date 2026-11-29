@@ -1,0 +1,26 @@
+app:
+  jwt:
+    secret: 021bd6aa8342c08a9e581daa567a82e27d4091f177e3be37772532d3658bf488
+    access-ttl: PT15M
+    refresh-ttl: P7D
+
+spring:
+  datasource:
+    hikari:
+      maximum-pool-size: 3
+      minimum-idle: 0
+    url: ${TEST_DB_URL:jdbc:h2:mem:studsys;DB_CLOSE_DELAY=-1;MODE=PostgreSQL}
+    username: ${TEST_DB_USERNAME:sa}
+    password: ${TEST_DB_PASSWORD:sa}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: create-drop
+  jackson:
+    serialization:
+      WRITE_DATES_AS_TIMESTAMPS: false
+
+logging:
+  level:
+    org.hibernate.SQL: warn
+    org.hibernate.orm.jdbc.bind: warn
